@@ -11,6 +11,8 @@ Next figure shows a general diagram of a datacenter controlled by openvim. It is
 - openvimd (openvim server)
 - openvim (openvim CLI client)
 
+![openvim diagram](https://github.com/nfvlabs/openvim/wiki/openvim-diagram.png)
+
 <div style="text-align: center">
 <img src="https://github.com/nfvlabs/openvim/wiki/openvim-diagram.png" alt="openvim diagram" height="400"/></div>
 
