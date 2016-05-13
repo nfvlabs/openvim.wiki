@@ -2,7 +2,7 @@
 
 In order to apply the configuration, you can do it automatically by using a script that performs all actions apart from BIOS configuration and user key sharing. This script is **only for RHEL7.1 and CentOS7.1**.
 
-    wget https://raw.githubusercontent.com/nfvlabs/openvim/master/scripts/configure-compute-node-RHEL7.1.sh
+    wget https://github.com/nfvlabs/openvim/raw/master/scripts/configure-compute-node-RHEL7.1.sh
     chmod +x ./configure-compute-node-RHEL7.1.sh
     sudo ./configure-compute-node-RHEL7.1.sh <user> <iface>
 
