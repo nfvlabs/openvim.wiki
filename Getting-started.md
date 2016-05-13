@@ -3,9 +3,7 @@
 * [Requirements](#requirements)
 * [Installation for end users](#installation-endusers)
 * [Installation for developers](#installation-developers)
-* [Configuration](#configuration)
-* [How to use it](#how-to-use-it)
-* [Additional documentation](#additional-documentation)
+* [Configure and run](#configuration)
 
 #<a name="introduction"></a>Introduction#
 
@@ -108,7 +106,7 @@ You need to follow the same procedure as for the end users. The only change is t
 You need to follow the same procedure as for the end users. The only change is that you don't need to checkout the branch of the last release. When cloning git repository, just do the following:
         git clone https://github.com/nfvlabs/openvim.git openvim
 
-#<a name="configuration"></a>Configuration and Running#
+#<a name="configuration"></a>Configure and run#
 
 ##Floodlight OpenFlow controller configuration##
 
