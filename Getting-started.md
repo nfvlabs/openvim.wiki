@@ -69,47 +69,27 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 	- Create the two databases
 
 			mysqladmin -u root -p create vim_db
-			mysqladmin -u root -p create mano_db
 
-	- Grant access privileges from localhost. Go to mysql console and use the following commands to create user vim and nfvo, and grant privileges to the databases:
+	- Grant access privileges from localhost. Go to mysql console and use the following commands to create user vim and grant privileges to the databases:
 		
 			mysql> CREATE USER 'vim'@'localhost' identified by 'vimpw';
 			mysql> GRANT ALL PRIVILEGES ON vim_db.* TO 'vim'@'localhost';
-			mysql> CREATE USER 'mano'@'localhost' identified by 'manopw';
-			mysql> GRANT ALL PRIVILEGES ON mano_db.* TO 'mano'@'localhost';       
 
 	- Edit SQL database VIM files [[host_ranking.sql|openvim usage#host_ranking.sql]] and [[of_ports_correspondence.sql|openvim usage#of_ports_correspondence.sql]]
 
 	- Initialize both databases
 
 			openvim/database_utils/init_vim_db.sh   -uvim -pvimpw
-			openmano/database_utils/init_mano_db.sh -umano -pmanopw
 - Download **floodlight-0.90** Openflow controller and install it following these [[instructions|Floodlight installation]]. **Note**: not needed in '**test**' or '**host only**' mode. Take into account that an Openflow switch is also needed to run the '**normal**' mode. 
 
-- openmano-gui web instalation at URL (http://localhost/**openmano**)
+- It is useful to configure arg-complete and put in the path the openvim client
 
-        #allow apache user 'www-data'(Ubuntu)/'apache'(RedHat,CentOS) grant access to the files, changing user owner
-        sudo chown -R www-data ./openmano-gui       #or 'apache' for other distributions
-        #create a link 
-        sudo ln -s /<path...>/openmano-gui /var/www/html/openmano
-        #if web can not be loaded check:
-        #   Web service is running: 'sudo service apache2(or httpd) start'
-        #   Access permissions, e.g. parent directories have 'x' flag for others:
-        #       'sudo chmod o+x parent_folders'
-        #   check SElinux access for Redhat, Centos distributions:
-        #       sudo  chcon -R --reference=/var/www ./openmano-gui 
-        #   run 'sudo tail /var/log/apache2/error.log' (or 'sudo tail /var/log/httpd/error_log') to get clues on the problem
-        #   in case web server fails sending commands to openmano revise iptables (or firewalld) on running port (e.g. 9090)
-
-- It is useful to configure arg-complete and put in the path the openvim and openmano clients
-
-        #creates a bin folder and links to openmano and openvim files inside /home/user/bin folder
-        mkdir -p ~/bin           #this folder is in the PATH for most Linux distributions
-        ln -s ${PWD}/openmano/openvim/openvim   ~/bin/openvim
-        ln -s ${PWD}/openmano/openmano/openmano ~/bin/openmano
+        #creates /home/${USER}/bin folder and links openvim executable files inside that folder
+        mkdir -p ~/bin           #this folder is in the PATH for most of Linux distributions
+        ln -s ${PWD}/openvim/openvim /home${USER}/bin/openvim
         #configure argautocomplete for this user
         mkdir -p ~/.bash_completion.d
-        activate-global-python-argcomplete --dest=/home/${USER}/.bash_completion.d
+        activate-global-python-argcomplete --user
         #execute . .bash_completion.d/python-argcomplete.sh at login. Add to .bashrc
         echo ". /home/${USER}/bash_completion.d/python-argcomplete.sh" >> ~/.bashrc
 
@@ -129,8 +109,6 @@ You need to follow the same procedure as for the end users. The only change is t
         git clone https://github.com/nfvlabs/openvim.git openvim
 
 #<a name="configuration"></a>Configuration and Running#
-
-In case you want to use openstack as a VIM, follow [[this link|using openstack as a VIM]]
 
 ##Floodlight OpenFlow controller configuration##
 
@@ -160,7 +138,7 @@ All actions need to be conveyed through the openvim client.
 
 - Let's configure the openvim CLI client. Needed if you have changed the openvimd.cfg file
 
-        ./openvim config                           # show openvim related variables
+        openvim config                           # show openvim related variables
         
         #To change variables run
         export OPENVIM_HOST=<http_host of openvimd.cfg>
@@ -176,31 +154,27 @@ All actions need to be conveyed through the openvim client.
 
   In '**test**' mode we need to provide fake compute nodes with all the necessary information:
 
-        ./openvim host-add test/hosts/host-example0.json 
-        ./openvim host-add test/hosts/host-example1.json 
-        ./openvim host-add test/hosts/host-example2.json 
-        ./openvim host-add test/hosts/host-example3.json 
-        ./openvim host-list                        #-v,-vv,-vvv for verbosity levels
+        openvim host-add test/hosts/host-example0.json 
+        openvim host-add test/hosts/host-example1.json 
+        openvim host-add test/hosts/host-example2.json 
+        openvim host-add test/hosts/host-example3.json 
+        openvim host-list                        #-v,-vv,-vvv for verbosity levels
 
-  In '**normal**' or '**host only**' mode, the process is a bit more complex. First, you need to configure appropriately the host following these [[guidelines|Compute node configuration]]. Then:
+  In '**normal**' or '**host only**' mode, the process is a bit more complex. First, you need to configure appropriately the host following these [[guidelines|Compute node configuration]]. The current process is manual, although we are working on an automated process. For the moment, follow these instructions:
 
-         ./openvim host-add                      #answer the questions
-         #difficult to work the first time, be patient :-)
-  <a name="add_host"></a>If fails, you can try this other method:
-
-         #copy ./scripts/host-add.sh and run at compute host for gather all the information
+         #copy openvim/scripts/host-add.sh and run at compute host for gather all the information
          ./host_add.sh <user> <ip_name> >> host.yaml
 
-         #NOTE: If the host contains ethernet ports connected to the openflow switch for dataplane,
-         # the switch port where are connected information must be provided manually, 
+         #NOTE: If the host contains interfaces connected to the openflow switch for dataplane,
+         # the switch port where the interfaces are connected must be provided manually, 
          # otherwise these interfaces cannot be used. Follow one of two methods:
-         #   1) Fill ./openvim/database_utils/of_ports_pci_correspondence.sql ...
-         #   ... and load with mysql -uvim -p vim_db < ./openvim/database_utils/of_ports_pci_correspondence.sql
+         #   1) Fill openvim/database_utils/of_ports_pci_correspondence.sql ...
+         #   ... and load with mysql -uvim -p vim_db < openvim/database_utils/of_ports_pci_correspondence.sql
          #   2) or add manually this information at generated host.yaml with a 'switch_port: <whatever>' 
          #   ... entry at 'host-data':'numas': 'interfaces' 
 
-         #copy this generated file host.yaml to the openmano server, and add this compute
-         ./openvim host-add host.yaml
+         #copy this generated file host.yaml to the openvim server, and add the compute host with the command:
+         openvim host-add host.yaml
 
          
   **Note**: it must be noted that Openmano, and particularly openvimd module, has been tested with servers based on Xeon E5 Intel processors with Ivy Bridge architecture. No tests have been carried out with Intel Core i3, i5 and i7 families, so there are no guarantees that the integration will be seamless.
@@ -209,24 +183,24 @@ All actions need to be conveyed through the openvim client.
 
 - Let's list the external networks:
 
-         ./openvim net-list
+         openvim net-list
 
 - Let's create some external networks in openvim. These networks are public and can be used by any VNF. It must be noticed that these networks must be pre-provisioned in the compute nodes in order to be effectively used by the VNFs. The pre-provision will be skipped since we are in test mode. Four networks will be created:
     - **default** -> default NAT network provided by libvirt. By creating this network, VMs will be able to connect to default network in the same host where they are deployed.
     - **macvtap:em1** -> macvtap network associated to interface "em1". By creating this network, we allow VMs to connect to a macvtap interface of physical interface "em1" in the same host where they are deployed. If the interface naming scheme is different, use the appropriate name instead of "em1".
     - **bridge_net** -> bridged network intended for VM-to-VM communication. The pre-provision of a Linux bridge in all compute nodes is described in [[Compute node configuration#pre-provision-of-linux-bridges]]. By creating this network, VMs will be able to connect to the Linux bridge "virbrMan1" in the same host where they are deployed. In that way, two VMs connected to "virbrMan1", no matter the host, will be able to talk each other.
-    - **data_net** -> external data network intended for VM-to-VM communication. The pre-provision of this network in the external switch is described in [[NFV datacenter]]. By creating this network, VMs will be able to connect to a network element connected behind a physical port in the external switch.
+    - **data_net** -> external data network intended for VM-to-VM communication. By creating this network, VMs will be able to connect to a network element connected behind a physical port in the external switch.
 
     In order to create external networks, use 'openvim net-create', specifying a file with the network information. Now we will create the 4 networks:
 
-         ./openvim net-create test/networks/net-example0.yaml
-         ./openvim net-create test/networks/net-example1.yaml
-         ./openvim net-create test/networks/net-example2.yaml
-         ./openvim net-create test/networks/net-example3.yaml
+         openvim net-create test/networks/net-example0.yaml
+         openvim net-create test/networks/net-example1.yaml
+         openvim net-create test/networks/net-example2.yaml
+         openvim net-create test/networks/net-example3.yaml
 
 - Let's list the external networks:
 
-         ./openvim net-list
+         openvim net-list
          2c386a58-e2b5-11e4-a3c9-52540032c4fa   data_net
          35671f9e-e2b4-11e4-a3c9-52540032c4fa   default
          79769aa2-e2b4-11e4-a3c9-52540032c4fa   macvtap:em1
@@ -234,11 +208,11 @@ All actions need to be conveyed through the openvim client.
 
   You can build your own networks using the template 'templates/network.yaml'. Alternatively, you can use 'openvim net-create' without a file and answer the questions:
 
-      ./openvim net-create
+      openvim net-create
 
   You can delete a network, e.g. "macvtap:em1", using the command:
 
-      ./openvim net-delete macvtap:em1
+      openvim net-delete macvtap:em1
 
 ##Creating a new tenant##
 - Now let's create a new tenant "admin":
