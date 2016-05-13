@@ -13,9 +13,6 @@ Next figure shows a general diagram of a datacenter controlled by openvim. It is
 
 ![openvim diagram](https://github.com/nfvlabs/openvim/wiki/openvim-diagram.png)
 
-<div style="text-align: center">
-<img src="https://github.com/nfvlabs/openvim/wiki/openvim-diagram.png" alt="openvim diagram" height="400"/></div>
-
 External components are managed by openvimd. Compute nodes and image storage are directly managed by openvimd, while switches are indirectly managed by openvimd. There is an Openflow Controller (OFC) controlling the switches, and openvimd interacts with the OFC.
 
 #<a name="requirements"></a>Requirements#
