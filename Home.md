@@ -14,7 +14,7 @@ Openvim interfaces with the compute nodes in the NFV Infrastructure and an Openf
 
 #History
 
-Openvim was originally part of OpenMANO, an open source project providing a practical implementation of an ETSI MANO stack: a VIM (openvim), and NFVO+VNFM (openmano) and a GUI (openmano-gui). With the creation of ETSI Open Source MANO (OSM), the component implementing NFVO+VNFM has been contributed to OSM. Openvim will continue to exist as a separte project.
+Openvim was originally part of OpenMANO, an open source project providing a practical implementation of an ETSI MANO stack: a VIM (openvim), and NFVO+VNFM (openmano) and a GUI (openmano-gui). With the creation of ETSI Open Source MANO (OSM), the component implementing NFVO+VNFM has been contributed to OSM. For the moment, Openvim will continue to exist as a separate project.
 
 #Releases
 
