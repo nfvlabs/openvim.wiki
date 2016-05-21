@@ -75,7 +75,7 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 
 	- Edit SQL database VIM files [[host_ranking.sql|openvim usage#host_ranking.sql]] and [[of_ports_correspondence.sql|openvim usage#of_ports_correspondence.sql]]
 
-	- Initialize both databases
+	- Initialize database:
 
 			openvim/database_utils/init_vim_db.sh   -uvim -pvimpw
 - Download **floodlight-0.90** Openflow controller and install it following these [[instructions|Floodlight installation]]. **Note**: not needed in '**test**' or '**host only**' mode. Take into account that an Openflow switch is also needed to run the '**normal**' mode. 
