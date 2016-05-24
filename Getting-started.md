@@ -42,6 +42,11 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
         sudo ./install-openvim.sh [<database-root-user> [<database-root-password>]]
         #NOTE: you can provide optionally the DB root user and password.
 - Other tested distributions are [Ubuntu Desktop 64bits 14.04.2 LTS](http://sourceforge.net/projects/osboxes/files/vms/vbox/Ubuntu/14.04/14.04.2/Ubuntu_14.04.2-64bit.7z/download) (osboxes/osboxes.org), [CentOS 7](http://sourceforge.net/projects/osboxes/files/vms/vbox/CentOS/CentOS_7-x86_64.7z/download) (osboxes/osboxes.org)
+- There is also an scritpt to install floodlight v0.9
+
+        wget https://github.com/nfvlabs/openvim/raw/v0.4/scripts/install-floodlight.sh
+        chmod +x install-floodlight.sh
+        sudo ./install-floodlight.sh
 
 ##<a name="manual-installation"></a>Manual installation##
 
@@ -78,7 +83,10 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 	- Initialize database:
 
 			openvim/database_utils/init_vim_db.sh   -uvim -pvimpw
-- Download **floodlight-0.90** Openflow controller and install it following these [[instructions|Floodlight installation]]. **Note**: not needed in '**test**' or '**host only**' mode. Take into account that an Openflow switch is also needed to run the '**normal**' mode. 
+- For **normal** or **OF only** openvim modes you will need a openflow controller. You can install e.g. **floodlight-0.90**. [Download](https://github.com/floodlight/floodlight/archive/v0.90.tar.gz) it and compile it with *ant*. Generate a shell variable **FLOODLIGHT_PATH** with the floodlight installation path:
+
+        echo "export FLOODLIGHT_PATH="/home/n2/floodlight-0.90"  >> ~/.bashrc
+The script **openvim/scripts/install-floodlight.sh** makes this steps for you. And the script **service-floodlight** can be used to start/stop it in a screen with logs.
 
 - It is useful to configure arg-complete and put in the path the openvim client
 
@@ -113,11 +121,11 @@ You need to follow the same procedure as for the end users. The only change is t
 - Go to scripts folder and edit the file **flow.properties** setting the appropriate port values
 - Start FloodLight
 
-        service-openvim floodlight start
+        service-floodlight start
         #it creates a screen with name "flow" and start on it the openflow controller
         screen -x flow                             # goes into floodlight screen
         [Ctrl+a , d]                               # goes out of the screen (detaches the screen)
-        less openvim/logs/openflow.0
+        less openvim/logs/openflow.log
 
 ##Openvim server configuration##
 
@@ -129,7 +137,7 @@ Note: by default it runs in 'mode: **test**' where no real hosts neither openflo
         #it creates a screen with name "vim" and starts inside the "./openvim/openvimd.py" program
         screen -x vim                              # goes into openvim screen
         [Ctrl+a , d]                               # goes out of the screen (detaches the screen)
-        less openvim/logs/openvim.0
+        less openvim/logs/openvim.log
 
 ##Openvim client configuration##
 All actions need to be conveyed through the openvim client. 
