@@ -3,6 +3,7 @@
 * [Requirements](#requirements)
 * [Installation for end users](#installation-endusers)
 * [Installation for developers](#installation-developers)
+* [Additional components for a full NFV experience]
 * [Configure and run](#configuration)
 
 #<a name="introduction"></a>Introduction#
@@ -103,7 +104,7 @@ The script **openvim/scripts/install-floodlight.sh** makes this steps for you. A
 
 ##<a name="automatic-installation-developers"></a>Automatic installation##
 
-You need to follow the same procedure as for the end users. The only change is that you download the installation script from the master branch:
+You need to follow the same procedure as for the end users. The only change is that you download the installation script from the master branch and it becomes the working branch:
 
         wget https://github.com/nfvlabs/openvim/raw/master/scripts/install-openvim.sh
         chmod +x install-openvim.sh
@@ -113,6 +114,16 @@ You need to follow the same procedure as for the end users. The only change is t
 ##<a name="manual-installation-developers"></a>Manual installation##
 You need to follow the same procedure as for the end users. The only change is that you don't need to checkout the branch of the last release. When cloning git repository, just do the following:
         git clone https://github.com/nfvlabs/openvim.git openvim
+
+#<a name="additional-components"></a>Additional components for a full NFV experience#
+
+##Installation of an Openflow Controller##
+
+###Installation of Floodlight###
+
+###Installation of Opendaylight###
+
+##Installation of DHCP server##
 
 #<a name="configuration"></a>Configure and run#
 
@@ -233,4 +244,3 @@ All actions need to be conveyed through the openvim client.
         export OPENVIM_TENANT=<obtained uuid>
         #echo "export OPENVIM_TENANT=<obtained uuid>" >> /home/${USER}/.bashrc
         openvim config                             #show openvim env variables
-
