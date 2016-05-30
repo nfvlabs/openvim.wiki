@@ -131,7 +131,7 @@ You need to follow the same procedure as for the end users. The only change is t
 
 #<a name="configuration"></a>Configure and run#
 
-##Floodlight OpenFlow controller configuration##
+##Floodlight OpenFlow controller configuration and run##
 
 - Go to scripts folder and edit the file **flow.properties** setting the appropriate port values
 - Start FloodLight
@@ -139,6 +139,16 @@ You need to follow the same procedure as for the end users. The only change is t
         service-floodlight start
         #it creates a screen with name "flow" and start on it the openflow controller
         screen -x flow                             # goes into floodlight screen
+        [Ctrl+a , d]                               # goes out of the screen (detaches the screen)
+        less openvim/logs/openflow.log
+
+##Opendaylight controller configuration and run##
+
+- Start Opendaylight
+
+        service-opendaylight start
+        #it creates a screen with name "flow" and starts on it the openflow controller
+        screen -x flow                             # goes into opendaylight screen
         [Ctrl+a , d]                               # goes out of the screen (detaches the screen)
         less openvim/logs/openflow.log
 
@@ -163,6 +173,7 @@ You need to follow the same procedure as for the end users. The only change is t
         }
 
 - Restart the service:
+
         sudo service isc-dhcp-server restart
 
 - In case of error messages (e.g. "Job failed to start"), check the configuration because it is easy to forget ";" characters. Check file **/var/log/syslog** to see logs with the label '''dhcpd'''
