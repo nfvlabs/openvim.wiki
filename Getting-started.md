@@ -138,6 +138,29 @@ You need to follow the same procedure as for the end users. The only change is t
         [Ctrl+a , d]                               # goes out of the screen (detaches the screen)
         less openvim/logs/openflow.log
 
+##Configuration of DHCP server##
+
+- Edit file **/etc/default/isc-dhcp-server** to enable DHCP server in the appropriate interface, the one attached to Telco/VNF management network (e.g. eth1).
+        $ sudo vi /etc/default/isc-dhcp-server
+        INTERFACES="eth1"
+
+- Edit file **/etc/dhcp/dhcpd.conf** to specify the subnet, netmask and range of IP addresses to be offered by the server.
+        $ sudo vi /etc/dhcp/dhcpd.conf
+        ddns-update-style none;
+        default-lease-time 86400;
+        max-lease-time 86400;
+        log-facility local7;
+        option subnet-mask 255.255.0.0;
+        option broadcast-address 10.210.255.255;
+        subnet 10.210.0.0 netmask 255.255.0.0 {
+          range 10.210.1.2 10.210.1.254;
+        }
+
+- Restart the service:
+        sudo service isc-dhcp-server restart
+
+- In case of error messages (e.g. "Job failed to start"), check the configuration because it is easy to forget ";" characters. Check file **/var/log/syslog** to see logs with the label '''dhcpd'''
+
 ##Openvim server configuration##
 
 - Go to openvim folder and edit [openvimd.cfg](https://github.com/nfvlabs/openvim/raw/master/openvim/openvimd.cfg).
