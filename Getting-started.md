@@ -106,14 +106,14 @@ The script **openvim/scripts/install-floodlight.sh** makes this steps for you. A
 
 You need to follow the same procedure as for the end users. The only change is that you download the installation script from the master branch and it becomes the working branch:
 
-        wget https://github.com/nfvlabs/openvim/raw/master/scripts/install-openvim.sh
-        chmod +x install-openvim.sh
-        sudo ./install-openvim.sh [<database-root-user> [<database-root-password>]]
-        #NOTE: you can provide optionally the DB root user and password.
+    wget https://github.com/nfvlabs/openvim/raw/master/scripts/install-openvim.sh
+    chmod +x install-openvim.sh
+    sudo ./install-openvim.sh [<database-root-user> [<database-root-password>]]
+    #NOTE: you can provide optionally the DB root user and password.
 
 ##<a name="manual-installation-developers"></a>Manual installation##
 You need to follow the same procedure as for the end users. The only change is that you don't need to checkout the branch of the last release. When cloning git repository, just do the following:
-        git clone https://github.com/nfvlabs/openvim.git openvim
+    git clone https://github.com/nfvlabs/openvim.git openvim
 
 #<a name="additional-components"></a>Additional components for a full NFV experience#
 
@@ -124,6 +124,10 @@ You need to follow the same procedure as for the end users. The only change is t
 ###Installation of Opendaylight###
 
 ##Installation of DHCP server##
+
+- Install the package **dhcp3-server**. This package will install the actual DHCP server based on **isc-dhcp-server** package.
+
+        sudo install dhcp3-server
 
 #<a name="configuration"></a>Configure and run#
 
@@ -141,10 +145,12 @@ You need to follow the same procedure as for the end users. The only change is t
 ##Configuration of DHCP server##
 
 - Edit file **/etc/default/isc-dhcp-server** to enable DHCP server in the appropriate interface, the one attached to Telco/VNF management network (e.g. eth1).
+
         $ sudo vi /etc/default/isc-dhcp-server
         INTERFACES="eth1"
 
 - Edit file **/etc/dhcp/dhcpd.conf** to specify the subnet, netmask and range of IP addresses to be offered by the server.
+
         $ sudo vi /etc/dhcp/dhcpd.conf
         ddns-update-style none;
         default-lease-time 86400;
@@ -165,6 +171,7 @@ You need to follow the same procedure as for the end users. The only change is t
 
 - Go to openvim folder and edit [openvimd.cfg](https://github.com/nfvlabs/openvim/raw/master/openvim/openvimd.cfg).
 Note: by default it runs in 'mode: **test**' where no real hosts neither openflow controller are needed. You can change to 'mode: **normal**', or 'mode: *host only*' (no openflow controller is needed)
+
 - Start openvim server
 
         service-openvim vim start
