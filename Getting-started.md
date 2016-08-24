@@ -231,9 +231,11 @@ All actions need to be conveyed through the openvim client.
          #   2) or add manually this information at generated host.yaml with a 'switch_port: <whatever>' 
          #   ... entry at 'host-data':'numas': 'interfaces' 
 
-         #copy this generated file host.yaml to the openvim server, and add the compute host with the command:
+         # copy this generated file host.yaml to the openvim server, and add the compute host with the command:
          openvim host-add host.yaml
 
+         # copy openvim ssh key to the compute node. If openvim user didn't have a ssh key generate it using ssh-keygen
+         ssh-copy-id <compute node user>@<IP address of the compute node>
          
   **Note**: It must be noted that Openvim has been tested with servers based on Xeon E5 Intel processors with Ivy Bridge architecture. No tests have been carried out with Intel Core i3, i5 and i7 families, so there are no guarantees that the integration will be seamless.
 
