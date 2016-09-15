@@ -10,11 +10,11 @@ Openvim is a light implementation of an NFV VIM supporting EPA features and cont
 - SR-IOV interfaces
 - Injection of virtual PCI addresses
 
-Openvim interfaces with the compute nodes in the NFV Infrastructure and an with an Openflow controller in order to provide computing and networking capabilities and to deploy virtual machines. It offers a northbound interface, based on REST ([openvim API](http://github.com/nfvlabs/openmano/raw/master/docs/openvim-api-0.6.pdf "openvim API")), where enhanced cloud services are offered including the creation, deletion and management of images, flavors, instances and networks. 
+Openvim interfaces with the compute nodes in the NFV Infrastructure and an Openflow controller in order to provide computing and networking capabilities and to deploy virtual machines. It offers a northbound interface, based on REST ([openvim API](http://github.com/nfvlabs/openvim/raw/master/docs/openvim-api-0.6.pdf "openvim API")), where enhanced cloud services are offered including the creation, deletion and management of images, flavors, instances and networks. 
 
 #History
 
-Openvim was originally part of OpenMANO, an open source project providing a practical implementation of an ETSI MANO stack: a VIM (openvim), and NFVO+VNFM (openmano) and a GUI (openmano-gui). With the creation of ETSI Open Source MANO (OSM), the component implementing NFVO+VNFM has been contributed to OSM. For the moment, Openvim will continue to exist as a separate project.
+Openvim was originally part of OpenMANO, an open source project providing a practical implementation of an ETSI MANO stack: a VIM (openvim), and NFVO+VNFM (openmano) and a GUI (openmano-gui). With the creation of ETSI Open Source MANO (OSM), the NFVO+VNFM (openmano) was contributed to OSM as seed code. From OSM Release 1, the VIM (openvim) has also been contributed to OSM. Openvim is maintained now by OSM, and this repository will be kept as fall-back. The up-to-date repo of openvim is located at [OSM openvim repo](https://osm.etsi.org/gitweb/?p=osm/openvim.git;a=summary)
 
 #Releases
 
@@ -39,7 +39,7 @@ Manual installation can be done following these [instructions](https://github.co
 - [Getting started](https://github.com/nfvlabs/openvim/wiki/Getting-started "getting started")
 - [Compute node configuration](https://github.com/nfvlabs/openvim/wiki/Compute-node-configuration "compute node configuration")
 - [Openvim usage manual](https://github.com/nfvlabs/openvim/wiki/openvim-usage  "openvim usage manual")
-- [Openvim API](https://github.com/nfvlabs/openmano/raw/master/docs/openvim-api-0.6.pdf "openvim API")
+- [Openvim API](https://github.com/nfvlabs/openvim/raw/master/docs/openvim-api-0.6.pdf "openvim API")
 
 #License
 Check the [License](https://github.com/nfvlabs/openvim/blob/master/LICENSE "license") file.
