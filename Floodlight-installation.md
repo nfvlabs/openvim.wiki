@@ -1,3 +1,11 @@
+_**This page is obsolete.**_
+
+_**The project OpenVIM, as well as OpenMANO, has been contributed to the open source community project Open Source MANO (OSM), hosted by ETSI.**_
+
+_**Go to the URL [osm.etsi.org](osm.etsi.org) to know more about OSM.**_
+
+***
+
 This article includes the steps to install Floodlight 0.90 Openflow controller.
 #Installation#
 Follow these steps to install a Floodlight Openflow Controller:
