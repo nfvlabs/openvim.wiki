@@ -1,3 +1,11 @@
+_**This page is obsolete.**_
+
+_**The project OpenVIM, as well as OpenMANO, has been contributed to the open source community project Open Source MANO (OSM), hosted by ETSI.**_
+
+_**Go to the URL [osm.etsi.org](osm.etsi.org) to know more about OSM.**_
+
+***
+
 **This article contains specific instructions to configure a compute node, ready for NFV data plane workloads, based on a Ubuntu 14.04 LTS Linux system.**
 
 **Known issues:**
