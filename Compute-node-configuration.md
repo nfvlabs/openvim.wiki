@@ -1,3 +1,11 @@
+_**This page is obsolete.**_
+
+_**The project OpenVIM, as well as OpenMANO, has been contributed to the open source community project Open Source MANO (OSM), hosted by ETSI.**_
+
+_**Go to the URL [osm.etsi.org](osm.etsi.org) to know more about OSM.**_
+
+***
+
 #Introduction#
 
 **This article contains the general guidelines to configure a compute node for NFV based on a 64 bits Linux system OS with KVM, qemu and libvirt (e.g. RHEL7.1, RHEL7.0, CentOS 7.1, Ubuntu Server 14.04).**
